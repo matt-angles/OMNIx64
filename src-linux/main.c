@@ -6,7 +6,15 @@
 
 int main()
 {
-    const unsigned char code[6] = {0xB8, 0x2A, 0x00, 0x00, 0x00, 0xC3};
+    unsigned char* code[6];
+    FILE* f = fopen("flat.bin", "rb");
+    if (f == nullptr)
+    {
+        printf("Could not open binary.\n");
+        return EXIT_FAILURE;
+    }
+    fread(code, 6, 1, f);
+    fclose(f);
 
     void* buf = mmap(nullptr, 6, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (buf == MAP_FAILED)

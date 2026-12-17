@@ -14,6 +14,9 @@ endif()
 add_library(example_obj SHARED example/object.c example/object.h)
 add_executable(example example/main.c)
 add_dependencies(example example_obj)
+
+# Example file for prototype
+configure_file(example/flat.bin "${CMAKE_CURRENT_BINARY_DIR}/flat.bin" COPYONLY)
 if (WIN32)
     add_executable(prototype src-win/main.c)
 elseif (UNIX)

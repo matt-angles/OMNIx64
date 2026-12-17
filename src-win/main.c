@@ -4,8 +4,15 @@
 
 int main()
 {
-    /* Code (x64): mov eax, 42; ret; */
-    const unsigned char code[6] = {0xB8, 0x2A, 0x00, 0x00, 0x00, 0xC3};
+    unsigned char* code[6];
+    FILE* f = fopen("flat.bin", "rb");
+    if (f == nullptr)
+    {
+        printf("Could not open binary.\n");
+        return EXIT_FAILURE;
+    }
+    fread(code, 6, 1, f);
+    fclose(f);
 
     void* buf = VirtualAlloc(nullptr, 6, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
     if (buf == nullptr)
