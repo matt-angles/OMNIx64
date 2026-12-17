@@ -1,7 +1,7 @@
 #ifndef OBJECT_H
 #define OBJECT_H
 
-int square(int x);
-void upper(char* s);
+typedef int fn_square(int);
+typedef void fn_upper(char*);
 
 #endif
