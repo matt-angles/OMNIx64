@@ -27,9 +27,9 @@ void o64_free(struct Omni64* obj)
     platform_mem_free(obj->buf, obj->size);
     free(obj);
 }
-void* o64_getsym(Omni64* obj, char* sym)
+fn_void* o64_getsym(Omni64* obj, const char* sym)
 {
     if (sym == nullptr)
-        return obj->buf;
+        return (fn_void*)(uintptr_t)obj->buf;
     return nullptr; // Not implemented
 }

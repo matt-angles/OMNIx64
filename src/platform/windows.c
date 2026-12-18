@@ -3,7 +3,7 @@
 #include <windows.h>
 
 
-static DWORD mem_attr_to_win(enum MemoryAttributeFlags x)
+static DWORD mem_attr_to_win(unsigned int x)
 {
     switch (x)
     {

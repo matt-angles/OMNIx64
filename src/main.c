@@ -13,7 +13,7 @@ int main()
     Omni64* obj = o64_load(f);
     fclose(f);
 
-    int (*fn)() = o64_getsym(obj, nullptr);
+    int (*fn)() = (int (*)()) o64_getsym(obj, nullptr);
     printf("%d\n", fn());
     o64_free(obj);
     return EXIT_SUCCESS;
