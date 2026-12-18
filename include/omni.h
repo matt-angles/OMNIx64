@@ -5,10 +5,10 @@
 
 
 typedef struct Omni64 Omni64;
-typedef void (fn_void)();
+typedef void o64_fn();
 
 Omni64* o64_load(FILE* f);
 void o64_free(Omni64* obj);
-fn_void* o64_getsym(Omni64* obj, const char* sym);
+o64_fn* o64_getfn(Omni64* obj, const char* name);
 
 #endif

@@ -4,7 +4,7 @@ project(OMNIx64 C)
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-include_directories(${CMAKE_SOURCE_DIR}/include)
+
 add_compile_options(-Wall -Wextra -Wpedantic)
 if (WIN32)
     add_compile_definitions(PLATFORM_WINDOWS)
@@ -19,7 +19,6 @@ add_dependencies(example example_obj)
 # Example file for prototype
 configure_file(example/flat.bin "${CMAKE_CURRENT_BINARY_DIR}/flat.bin" COPYONLY)
 set(SOURCES
-        src/main.c
         src/omni.c)
 if (WIN32)
     list(APPEND SOURCES
@@ -28,4 +27,8 @@ elseif(UNIX)
     list(APPEND SOURCES
             src/platform/linux.c)
 endif()
-add_executable(prototype ${SOURCES})
+add_library(omnix64 STATIC ${SOURCES})
+target_include_directories(omnix64 PUBLIC ${CMAKE_SOURCE_DIR}/include)
+add_executable(omnix64_run src/main.c)
+target_link_libraries(omnix64_run PRIVATE omnix64)
+
